@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dagan IA — Grande Sœur Numérique</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #D4A017;
+  --gold-light: #F0C040;
+  --gold-pale: #FFF8E7;
+  --terracotta: #C1440E;
+  --terra-light: #E8623A;
+  --earth: #7A4419;
+  --forest: #2D6A4F;
+  --forest-light: #40916C;
+  --forest-pale: #D8F3DC;
+  --cream: #FBF5E9;
+  --warm-white: #FFFDF7;
+  --text-dark: #1A1005;
+  --text-mid: #4A3520;
+  --text-muted: #8B6E50;
+  --border: #E8D8BE;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:'Nunito',sans-serif; background:var(--warm-white); color:var(--text-dark); overflow-x:hidden; }
+
+/* NAV */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 6%; height:72px;
+  background:rgba(255,253,247,0.95); backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border); transition:box-shadow 0.3s;
+}
+nav.scrolled { box-shadow:0 4px 30px rgba(0,0,0,0.08); }
+.nav-logo { display:flex; align-items:center; gap:12px; text-decoration:none; }
+.nav-logo-mark {
+  width:42px; height:42px; border-radius:12px;
+  background:linear-gradient(135deg,var(--gold),var(--terracotta));
+  display:flex; align-items:center; justify-content:center; font-size:20px;
+  box-shadow:0 4px 15px rgba(212,160,23,0.35);
+}
+.nav-logo-text { font-family:'Playfair Display',serif; font-size:22px; font-weight:900; color:var(--text-dark); }
+.nav-logo-text span { color:var(--terracotta); }
+.nav-links { display:flex; align-items:center; gap:6px; list-style:none; }
+.nav-links a { padding:8px 14px; border-radius:8px; text-decoration:none; font-size:14px; font-weight:600; color:var(--text-mid); transition:all 0.2s; }
+.nav-links a:hover { color:var(--terracotta); background:rgba(193,68,14,0.06); }
+.nav-cta { padding:10px 22px !important; background:linear-gradient(135deg,var(--terracotta),var(--terra-light)) !important; color:white !important; border-radius:10px !important; box-shadow:0 4px 15px rgba(193,68,14,0.3); }
+.nav-cta:hover { transform:translateY(-1px); box-shadow:0 6px 20px rgba(193,68,14,0.4) !important; }
+
+/* HERO */
+.hero { min-height:100vh; display:flex; align-items:center; padding:100px 6% 60px; position:relative; overflow:hidden; background:var(--cream); }
+.hero-kente { position:absolute; top:0; left:0; right:0; height:4px; background:repeating-linear-gradient(90deg,var(--terracotta) 0px,var(--terracotta) 20px,var(--gold) 20px,var(--gold) 40px,var(--forest) 40px,var(--forest) 60px,var(--gold) 60px,var(--gold) 80px); }
+.hero-bg { position:absolute; inset:0; pointer-events:none; background-image:radial-gradient(circle at 20% 20%,rgba(212,160,23,0.08) 0%,transparent 50%),radial-gradient(circle at 80% 80%,rgba(193,68,14,0.06) 0%,transparent 50%); }
+.hero-content { max-width:600px; position:relative; z-index:2; animation:fadeUp 0.8s ease both; }
+.hero-tag { display:inline-flex; align-items:center; gap:8px; background:rgba(212,160,23,0.12); border:1px solid rgba(212,160,23,0.3); border-radius:30px; padding:6px 16px; font-size:13px; font-weight:700; color:var(--earth); letter-spacing:0.5px; text-transform:uppercase; margin-bottom:24px; }
+.hero h1 { font-family:'Playfair Display',serif; font-size:clamp(38px,5vw,62px); font-weight:900; line-height:1.1; color:var(--text-dark); margin-bottom:20px; }
+.hero h1 .highlight { color:var(--terracotta); font-style:italic; }
+.hero h1 .ul-gold { position:relative; display:inline-block; }
+.hero h1 .ul-gold::after { content:''; position:absolute; bottom:-4px; left:0; right:0; height:4px; background:linear-gradient(90deg,var(--gold),var(--gold-light)); border-radius:2px; }
+.hero-desc { font-size:17px; line-height:1.7; color:var(--text-mid); margin-bottom:36px; max-width:520px; }
+.hero-actions { display:flex; gap:14px; flex-wrap:wrap; margin-bottom:48px; }
+.btn-primary { padding:14px 30px; background:linear-gradient(135deg,var(--terracotta),var(--terra-light)); color:white; border:none; border-radius:12px; font-family:'Nunito',sans-serif; font-size:15px; font-weight:700; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:8px; box-shadow:0 6px 20px rgba(193,68,14,0.3); transition:all 0.25s; }
+.btn-primary:hover { transform:translateY(-2px); box-shadow:0 10px 28px rgba(193,68,14,0.4); }
+.btn-secondary { padding:14px 28px; background:transparent; color:var(--text-mid); border:2px solid var(--border); border-radius:12px; font-family:'Nunito',sans-serif; font-size:15px; font-weight:600; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:8px; transition:all 0.25s; }
+.btn-secondary:hover { border-color:var(--terracotta); color:var(--terracotta); }
+.hero-stats { display:flex; gap:32px; flex-wrap:wrap; }
+.hero-stat-num { font-family:'Playfair Display',serif; font-size:28px; font-weight:900; color:var(--terracotta); display:block; }
+.hero-stat-label { font-size:12px; color:var(--text-muted); font-weight:600; text-transform:uppercase; letter-spacing:0.5px; }
+
+/* HERO VISUAL */
+.hero-visual { position:absolute; right:5%; top:50%; transform:translateY(-50%); width:400px; animation:fadeIn 1s ease 0.3s both; display:flex; flex-direction:column; gap:14px; }
+.chat-preview { background:white; border-radius:20px; padding:20px; box-shadow:0 20px 60px rgba(0,0,0,0.1),0 0 0 1px var(--border); }
+.cp-header { display:flex; align-items:center; gap:10px; padding-bottom:14px; margin-bottom:14px; border-bottom:1px solid var(--border); }
+.cp-av { width:36px; height:36px; border-radius:10px; background:linear-gradient(135deg,var(--gold),var(--terracotta)); display:flex; align-items:center; justify-content:center; font-size:16px; }
+.cp-name { font-size:14px; font-weight:700; color:var(--text-dark); }
+.cp-status { font-size:11px; color:var(--forest-light); display:flex; align-items:center; gap:4px; }
+.cp-dot { width:6px; height:6px; border-radius:50%; background:var(--forest-light); display:inline-block; animation:pulse-dot 2s infinite; }
+.cp-bubble-ai { display:flex; gap:8px; margin-bottom:10px; }
+.cp-bbl-ai { background:var(--gold-pale); border:1px solid rgba(212,160,23,0.2); border-radius:14px 14px 14px 4px; padding:10px 14px; font-size:13px; line-height:1.55; color:var(--text-mid); max-width:85%; }
+.cp-bbl-user { background:linear-gradient(135deg,var(--terracotta),var(--terra-light)); border-radius:14px 14px 4px 14px; padding:10px 14px; font-size:13px; line-height:1.55; color:white; max-width:80%; margin-left:auto; margin-bottom:10px; }
+.mini-cards { display:flex; gap:12px; }
+.mini-card { background:white; border-radius:14px; padding:12px 16px; display:flex; align-items:center; gap:10px; box-shadow:0 6px 20px rgba(0,0,0,0.07),0 0 0 1px var(--border); flex:1; }
+.mc-icon { width:36px; height:36px; border-radius:9px; display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0; }
+.mc-green { background:rgba(45,106,79,0.1); }
+.mc-gold { background:rgba(212,160,23,0.15); }
+.mc-label { font-size:10px; color:var(--text-muted); font-weight:600; text-transform:uppercase; }
+.mc-value { font-size:15px; font-weight:700; color:var(--text-dark); }
+
+/* SECTIONS */
+section { padding:90px 6%; }
+.section-tag { display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:var(--terracotta); margin-bottom:12px; }
+.section-title { font-family:'Playfair Display',serif; font-size:clamp(28px,3.5vw,42px); font-weight:900; color:var(--text-dark); line-height:1.2; margin-bottom:16px; }
+.section-subtitle { font-size:16px; line-height:1.7; color:var(--text-muted); max-width:560px; }
+.section-center { text-align:center; margin-bottom:60px; }
+.section-center .section-subtitle { margin:0 auto; }
+
+/* PROBLEMATIQUE */
+#problematique { background:var(--cream); }
+.prob-grid { display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:start; margin-top:50px; }
+.problem-list { list-style:none; display:flex; flex-direction:column; gap:14px; margin-top:28px; }
+.problem-item { display:flex; gap:14px; align-items:flex-start; padding:16px 20px; background:white; border-radius:14px; border-left:4px solid var(--terracotta); box-shadow:0 2px 12px rgba(0,0,0,0.05); }
+.pi-icon { font-size:22px; flex-shrink:0; margin-top:2px; }
+.pi-text { font-size:14.5px; color:var(--text-mid); line-height:1.55; }
+.pi-text strong { color:var(--text-dark); font-weight:700; display:block; margin-bottom:3px; }
+.channels-card { background:white; border-radius:20px; padding:28px; border:1px solid var(--border); box-shadow:0 8px 30px rgba(0,0,0,0.06); }
+.cc-title { font-family:'Playfair Display',serif; font-size:20px; font-weight:700; color:var(--text-dark); margin-bottom:8px; }
+.cc-desc { font-size:14px; color:var(--text-muted); margin-bottom:24px; line-height:1.5; }
+.channel-list { display:flex; flex-direction:column; gap:12px; }
+.channel-item { display:flex; align-items:center; gap:14px; padding:12px 16px; border-radius:12px; background:var(--cream); border:1px solid var(--border); transition:all 0.2s; }
+.channel-item:hover { border-color:var(--gold); transform:translateX(4px); }
+.ch-icon { font-size:22px; }
+.ch-name { font-size:14px; font-weight:700; color:var(--text-dark); }
+.ch-users { font-size:12px; color:var(--text-muted); }
+.ch-bar-wrap { flex:1; height:6px; background:var(--border); border-radius:3px; overflow:hidden; }
+.ch-bar { height:100%; border-radius:3px; background:linear-gradient(90deg,var(--terracotta),var(--gold)); }
+
+/* SOLUTION */
+#solution { background:white; }
+.features-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:50px; }
+.feature-card { background:var(--cream); border-radius:20px; padding:28px; border:1px solid var(--border); transition:all 0.3s; position:relative; overflow:hidden; }
+.feature-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,var(--gold),var(--terracotta)); transform:scaleX(0); transform-origin:left; transition:transform 0.3s; }
+.feature-card:hover { transform:translateY(-4px); box-shadow:0 16px 40px rgba(0,0,0,0.1); border-color:var(--gold); }
+.feature-card:hover::before { transform:scaleX(1); }
+.fi-wrap { width:52px; height:52px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:24px; margin-bottom:18px; }
+.fi-gold { background:rgba(212,160,23,0.12); }
+.fi-terra { background:rgba(193,68,14,0.1); }
+.fi-forest { background:rgba(45,106,79,0.1); }
+.feature-card h3 { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:var(--text-dark); margin-bottom:10px; }
+.feature-card p { font-size:14px; line-height:1.65; color:var(--text-muted); }
+
+/* CIBLES */
+#cibles { background:var(--cream); }
+.targets-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:50px; }
+.target-card { background:white; border-radius:20px; padding:28px; border:1px solid var(--border); box-shadow:0 4px 20px rgba(0,0,0,0.05); transition:all 0.3s; text-align:center; }
+.target-card:hover { transform:translateY(-4px); box-shadow:0 16px 40px rgba(0,0,0,0.1); }
+.target-emoji { font-size:44px; margin-bottom:16px; display:block; animation:float 4s ease-in-out infinite; }
+.target-card:nth-child(2) .target-emoji { animation-delay:0.5s; }
+.target-card:nth-child(3) .target-emoji { animation-delay:1s; }
+.target-card h3 { font-family:'Playfair Display',serif; font-size:17px; font-weight:700; color:var(--text-dark); margin-bottom:8px; }
+.target-card p { font-size:13.5px; color:var(--text-muted); line-height:1.6; }
+.target-tag { display:inline-flex; align-items:center; gap:4px; background:var(--forest-pale); color:var(--forest); font-size:11px; font-weight:700; padding:4px 12px; border-radius:20px; margin-top:14px; text-transform:uppercase; letter-spacing:0.5px; }
+
+/* IMPACT */
+#impact { background:linear-gradient(135deg,var(--text-dark) 0%,#2D1A08 100%); color:white; position:relative; overflow:hidden; }
+#impact::before { content:''; position:absolute; inset:0; background:radial-gradient(circle at 20% 50%,rgba(212,160,23,0.12) 0%,transparent 50%),radial-gradient(circle at 80% 20%,rgba(193,68,14,0.1) 0%,transparent 50%); }
+#impact .section-title { color:white; }
+#impact .section-subtitle { color:rgba(255,255,255,0.6); }
+#impact .section-tag { color:var(--gold-light); }
+.impact-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; margin-top:60px; position:relative; z-index:1; }
+.impact-card { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:20px; padding:28px 24px; text-align:center; transition:all 0.3s; }
+.impact-card:hover { background:rgba(212,160,23,0.1); border-color:rgba(212,160,23,0.3); transform:translateY(-3px); }
+.impact-num { font-family:'Playfair Display',serif; font-size:38px; font-weight:900; color:var(--gold-light); display:block; margin-bottom:6px; }
+.impact-card h3 { font-size:14px; font-weight:700; color:white; margin-bottom:8px; }
+.impact-card p { font-size:12.5px; color:rgba(255,255,255,0.55); line-height:1.55; }
+
+/* MODELE */
+#modele { background:white; }
+.model-grid { display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:center; margin-top:50px; }
+.model-actor { display:flex; align-items:center; gap:16px; background:var(--cream); border:1px solid var(--border); border-radius:16px; padding:18px 22px; }
+.ma-icon { width:48px; height:48px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:22px; flex-shrink:0; }
+.ma-gold { background:rgba(212,160,23,0.15); }
+.ma-terra { background:rgba(193,68,14,0.1); }
+.ma-forest { background:rgba(45,106,79,0.1); }
+.ma-info h4 { font-size:15px; font-weight:700; color:var(--text-dark); }
+.ma-info p { font-size:13px; color:var(--text-muted); line-height:1.4; }
+.model-arrow { width:2px; height:28px; background:linear-gradient(180deg,var(--gold),var(--terracotta)); margin-left:38px; display:flex; justify-content:center; position:relative; }
+.model-arrow::after { content:'▼'; color:var(--terracotta); font-size:11px; position:absolute; bottom:-8px; left:50%; transform:translateX(-50%); }
+.partners-list { display:flex; flex-direction:column; gap:14px; }
+.partner-item { display:flex; align-items:center; gap:14px; padding:14px 18px; border-radius:14px; background:var(--cream); border:1px solid var(--border); transition:all 0.2s; }
+.partner-item:hover { border-color:var(--forest-light); transform:translateX(4px); }
+.pi2-icon { font-size:24px; }
+.pi2-name { font-size:14px; font-weight:700; color:var(--text-dark); }
+.pi2-desc { font-size:12.5px; color:var(--text-muted); }
+.pi2-badge { margin-left:auto; padding:3px 10px; border-radius:20px; font-size:11px; font-weight:700; background:var(--forest-pale); color:var(--forest); white-space:nowrap; }
+
+/* DEMO */
+#demo { background:linear-gradient(135deg,var(--cream) 0%,var(--gold-pale) 100%); position:relative; }
+#demo::before { content:''; position:absolute; top:0; left:0; right:0; height:4px; background:repeating-linear-gradient(90deg,var(--terracotta) 0px,var(--terracotta) 20px,var(--gold) 20px,var(--gold) 40px,var(--forest) 40px,var(--forest) 60px,var(--gold) 60px,var(--gold) 80px); }
+.demo-container { max-width:700px; margin:60px auto 0; }
+.demo-window { background:white; border-radius:24px; box-shadow:0 30px 80px rgba(0,0,0,0.12),0 0 0 1px var(--border); overflow:hidden; }
+.demo-header { background:linear-gradient(135deg,var(--terracotta),#E05020); padding:20px 24px; display:flex; align-items:center; gap:12px; color:white; }
+.demo-av { width:44px; height:44px; border-radius:12px; background:rgba(255,255,255,0.2); display:flex; align-items:center; justify-content:center; font-size:22px; }
+.demo-name { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; }
+.demo-status { font-size:12px; opacity:0.85; display:flex; align-items:center; gap:5px; }
+.demo-sdot { width:6px; height:6px; border-radius:50%; background:#4ade80; animation:pulse-dot 2s infinite; }
+.demo-messages { padding:20px; min-height:280px; max-height:360px; overflow-y:auto; display:flex; flex-direction:column; gap:12px; background:#FAFAF8; }
+.demo-messages::-webkit-scrollbar { width:3px; }
+.demo-messages::-webkit-scrollbar-thumb { background:var(--border); border-radius:3px; }
+.d-ai-wrap { display:flex; gap:8px; align-items:flex-end; }
+.d-user-wrap { display:flex; justify-content:flex-end; }
+.d-av-sm { width:30px; height:30px; border-radius:8px; flex-shrink:0; background:linear-gradient(135deg,var(--gold),var(--terracotta)); display:flex; align-items:center; justify-content:center; font-size:14px; }
+.d-bbl-ai { background:white; border:1px solid var(--border); border-radius:16px 16px 16px 4px; padding:12px 16px; font-size:14px; line-height:1.6; color:var(--text-mid); max-width:82%; box-shadow:0 2px 8px rgba(0,0,0,0.04); }
+.d-bbl-user { background:linear-gradient(135deg,var(--terracotta),var(--terra-light)); border-radius:16px 16px 4px 16px; padding:12px 16px; font-size:14px; line-height:1.6; color:white; max-width:80%; }
+.demo-input-area { padding:14px 18px; border-top:1px solid var(--border); display:flex; gap:10px; align-items:center; background:white; }
+.demo-input { flex:1; padding:11px 16px; border:1px solid var(--border); border-radius:12px; font-family:'Nunito',sans-serif; font-size:14px; color:var(--text-dark); outline:none; background:var(--cream); transition:border-color 0.2s; }
+.demo-input:focus { border-color:var(--terracotta); }
+.demo-send { width:42px; height:42px; background:linear-gradient(135deg,var(--terracotta),var(--terra-light)); border:none; border-radius:11px; cursor:pointer; display:flex; align-items:center; justify-content:center; color:white; font-size:17px; box-shadow:0 4px 12px rgba(193,68,14,0.3); transition:all 0.2s; }
+.demo-send:hover { transform:scale(1.05); }
+.demo-send:disabled { opacity:0.5; cursor:not-allowed; transform:none; }
+.quick-btns { display:flex; gap:10px; margin-top:16px; flex-wrap:wrap; justify-content:center; }
+.quick-btn { padding:8px 16px; background:white; border:1px solid var(--border); border-radius:20px; font-family:'Nunito',sans-serif; font-size:13px; cursor:pointer; color:var(--text-mid); transition:all 0.2s; }
+.quick-btn:hover { border-color:var(--terracotta); color:var(--terracotta); background:rgba(193,68,14,0.03); }
+.typing-wrap { display:flex; gap:8px; align-items:flex-end; }
+.typing-bbl { background:white; border:1px solid var(--border); border-radius:16px 16px 16px 4px; padding:12px 16px; box-shadow:0 2px 8px rgba(0,0,0,0.04); }
+.typing-dots { display:flex; gap:4px; align-items:center; }
+.typing-dot { width:7px; height:7px; border-radius:50%; background:var(--terracotta); animation:bounce 1.2s ease-in-out infinite; }
+.typing-dot:nth-child(2) { animation-delay:0.2s; }
+.typing-dot:nth-child(3) { animation-delay:0.4s; }
+
+/* CTA */
+#cta { background:linear-gradient(135deg,var(--terracotta) 0%,#A33200 100%); text-align:center; padding:100px 6%; position:relative; overflow:hidden; }
+#cta::before { content:''; position:absolute; inset:0; background:radial-gradient(circle at 50% 0%,rgba(212,160,23,0.2) 0%,transparent 60%); }
+#cta .section-title { color:white; }
+#cta .section-subtitle { color:rgba(255,255,255,0.75); margin:0 auto 40px; }
+#cta .section-tag { color:var(--gold-light); justify-content:center; }
+.btn-white { display:inline-flex; align-items:center; gap:8px; padding:16px 36px; background:white; color:var(--terracotta); border:none; border-radius:14px; font-family:'Nunito',sans-serif; font-size:16px; font-weight:700; cursor:pointer; text-decoration:none; box-shadow:0 8px 30px rgba(0,0,0,0.2); transition:all 0.25s; }
+.btn-white:hover { transform:translateY(-2px); box-shadow:0 14px 40px rgba(0,0,0,0.3); }
+
+/* FOOTER */
+footer { background:var(--text-dark); color:rgba(255,255,255,0.6); padding:14px 6% 28px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; position:relative; }
+footer::before { content:''; position:absolute; top:0; left:0; right:0; height:4px; background:repeating-linear-gradient(90deg,var(--terracotta) 0px,var(--terracotta) 20px,var(--gold) 20px,var(--gold) 40px,var(--forest) 40px,var(--forest) 60px); }
+.footer-logo { font-family:'Playfair Display',serif; font-size:20px; color:white; font-weight:900; }
+.footer-logo span { color:var(--gold); }
+.footer-copy { font-size:13px; }
+.footer-links { display:flex; gap:20px; }
+.footer-links a { color:rgba(255,255,255,0.5); text-decoration:none; font-size:13px; transition:color 0.2s; }
+.footer-links a:hover { color:var(--gold); }
+
+/* ANIMATIONS */
+@keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+@keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+@keyframes float { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-8px); } }
+@keyframes pulse-dot { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:0.5; transform:scale(0.8); } }
+@keyframes bounce { 0%,100% { transform:translateY(0); opacity:0.4; } 50% { transform:translateY(-6px); opacity:1; } }
+@keyframes slideIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+.reveal { opacity:0; transform:translateY(28px); transition:all 0.7s cubic-bezier(.22,1,.36,1); }
+.reveal.visible { opacity:1; transform:translateY(0); }
+.d1 { transition-delay:0.1s; } .d2 { transition-delay:0.2s; } .d3 { transition-delay:0.3s; } .d4 { transition-delay:0.4s; }
+
+@media(max-width:1000px) { .hero-visual { display:none; } .features-grid,.targets-grid { grid-template-columns:1fr 1fr; } .impact-grid { grid-template-columns:1fr 1fr; } .model-grid,.prob-grid { grid-template-columns:1fr; } .nav-links li:not(:last-child) { display:none; } }
+@media(max-width:600px) { .features-grid,.targets-grid,.impact-grid { grid-template-columns:1fr; } .hero-actions { flex-direction:column; align-items:flex-start; } .hero-stats { gap:20px; } }
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="#accueil" class="nav-logo">
+    <div class="nav-logo-mark">👩‍💼</div>
+    <div class="nav-logo-text">Dagan <span>IA</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#problematique">Problème</a></li>
+    <li><a href="#solution">Solution</a></li>
+    <li><a href="#cibles">Utilisatrices</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#modele">Partenaires</a></li>
+    <li><a href="#demo" class="nav-cta">Essayer Dagan IA</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="accueil">
+  <div class="hero-kente"></div>
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-tag">🌍 Conçu pour l'Afrique de l'Ouest</div>
+    <h1>Ta <span class="highlight">Grande Sœur</span><br><span class="ul-gold">Numérique</span> est là</h1>
+    <p class="hero-desc">Dagan IA accompagne les femmes entrepreneures africaines dans la gestion, la croissance et la structuration de leur activité — accessible depuis votre smartphone, simplement.</p>
+    <div class="hero-actions">
+      <a href="#demo" class="btn-primary">✨ Discuter avec Dagan IA</a>
+      <a href="#solution" class="btn-secondary">📖 Découvrir le projet</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="hero-stat-num">3</span><span class="hero-stat-label">Pays ciblés</span></div>
+      <div class="hero-stat"><span class="hero-stat-num">B2B2C</span><span class="hero-stat-label">Modèle économique</span></div>
+      <div class="hero-stat"><span class="hero-stat-num">24/7</span><span class="hero-stat-label">Disponible</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="chat-preview">
+      <div class="cp-header">
+        <div class="cp-av">👩‍💼</div>
+        <div>
+          <div class="cp-name">Dagan IA</div>
+          <div class="cp-status"><span class="cp-dot"></span> En ligne — Grande Sœur Numérique</div>
+        </div>
+      </div>
+      <div class="cp-bubble-ai"><div class="cp-bbl-ai">Bonjour Amina ! 👋 J'ai analysé tes ventes. Tu as vendu <strong>47 articles</strong> pour <strong>185 000 FCFA</strong> ce mois-ci. Veux-tu voir tes bénéfices ? 📊</div></div>
+      <div class="cp-bbl-user">Oui, et comment je peux vendre plus ?</div>
+      <div class="cp-bubble-ai"><div class="cp-bbl-ai">🌟 Tes meilleures ventes viennent du <strong>vendredi</strong>. Publie plus sur WhatsApp et TikTok ce jour-là !</div></div>
+    </div>
+    <div class="mini-cards">
+      <div class="mini-card"><div class="mc-icon mc-green">💰</div><div><div class="mc-label">Bénéfice net</div><div class="mc-value">+32 400 F</div></div></div>
+      <div class="mini-card"><div class="mc-icon mc-gold">📈</div><div><div class="mc-label">Croissance</div><div class="mc-value">+18%</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEMATIQUE -->
+<section id="problematique">
+  <div class="section-tag reveal">⚠️ La problématique</div>
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:20px;">
+    <h2 class="section-title reveal">Un dynamisme freiné<br>par le manque d'outils</h2>
+    <p class="section-subtitle reveal" style="max-width:420px;">Au Togo et dans toute l'Afrique de l'Ouest, l'entrepreneuriat féminin est fort, mais reste souvent informel et limité dans sa croissance.</p>
+  </div>
+  <div class="prob-grid">
+    <ul class="problem-list">
+      <li class="problem-item reveal"><span class="pi-icon">📊</span><div class="pi-text"><strong>Manque d'outils de gestion</strong>Pas de moyen simple pour suivre les ventes et les dépenses au quotidien.</div></li>
+      <li class="problem-item reveal d1"><span class="pi-icon">📚</span><div class="pi-text"><strong>Notions financières complexes</strong>TVA, bilan, trésorerie — inaccessibles sans accompagnement adapté.</div></li>
+      <li class="problem-item reveal d2"><span class="pi-icon">🤝</span><div class="pi-text"><strong>Manque de mentorat accessible</strong>Peu d'accès à des mentors ou réseaux professionnels adaptés au contexte local.</div></li>
+      <li class="problem-item reveal d3"><span class="pi-icon">📱</span><div class="pi-text"><strong>Le fossé numérique</strong>Utilisation du smartphone pour vendre, mais sans outils structurés pour grandir.</div></li>
+    </ul>
+    <div class="channels-card reveal">
+      <h3 class="cc-title">Où vendent-elles aujourd'hui ?</h3>
+      <p class="cc-desc">Les femmes entrepreneures utilisent déjà les réseaux sociaux, mais sans structure ni suivi financier.</p>
+      <div class="channel-list">
+        <div class="channel-item"><span class="ch-icon">💬</span><div><div class="ch-name">WhatsApp</div><div class="ch-users">Canal principal de vente</div></div><div class="ch-bar-wrap"><div class="ch-bar" style="width:88%"></div></div></div>
+        <div class="channel-item"><span class="ch-icon">📘</span><div><div class="ch-name">Facebook</div><div class="ch-users">Visibilité & communauté</div></div><div class="ch-bar-wrap"><div class="ch-bar" style="width:72%"></div></div></div>
+        <div class="channel-item"><span class="ch-icon">🎵</span><div><div class="ch-name">TikTok</div><div class="ch-users">Contenu viral & jeunes</div></div><div class="ch-bar-wrap"><div class="ch-bar" style="width:55%"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section id="solution">
+  <div class="section-center">
+    <div class="section-tag reveal">✨ La solution</div>
+    <h2 class="section-title reveal">Dagan IA, votre mentor numérique</h2>
+    <p class="section-subtitle reveal">Un assistant conversationnel simple, accessible et adapté au contexte africain — comme une grande sœur qui vous guide.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card reveal"><div class="fi-wrap fi-terra">💰</div><h3>Suivi ventes & dépenses</h3><p>Enregistrez facilement vos entrées et sorties d'argent. Dagan IA analyse vos données et vous donne un résumé clair de votre situation financière.</p></div>
+    <div class="feature-card reveal d1"><div class="fi-wrap fi-gold">📖</div><h3>Notions financières simplifiées</h3><p>TVA, bénéfice, trésorerie… Dagan IA explique chaque concept en langage simple, comme une grande sœur expliquerait.</p></div>
+    <div class="feature-card reveal d2"><div class="fi-wrap fi-forest">💡</div><h3>Conseils personnalisés</h3><p>Des recommandations adaptées à votre secteur (alimentaire, cosmétique, artisanat) pour développer votre activité pas à pas.</p></div>
+    <div class="feature-card reveal d1"><div class="fi-wrap fi-gold">🏗️</div><h3>Structuration d'entreprise</h3><p>Guidage vers la formalisation de votre activité : de l'auto-entreprise à la PME, étape par étape.</p></div>
+    <div class="feature-card reveal d2"><div class="fi-wrap fi-terra">📱</div><h3>Accessible sur smartphone</h3><p>Conçu pour mobile avec connexion limitée. Aucune formation technique ni ordinateur nécessaire.</p></div>
+    <div class="feature-card reveal d3"><div class="fi-wrap fi-forest">🌍</div><h3>Français & langues locales</h3><p>Interface disponible en français, avec un futur support des langues locales d'Afrique de l'Ouest.</p></div>
+  </div>
+</section>
+
+<!-- CIBLES -->
+<section id="cibles">
+  <div class="section-center">
+    <div class="section-tag reveal">👩‍💼 Utilisatrices cibles</div>
+    <h2 class="section-title reveal">Pour toutes les entrepreneures</h2>
+    <p class="section-subtitle reveal">Dagan IA s'adapte à tous les profils, du marché de rue à la startup digitale.</p>
+  </div>
+  <div class="targets-grid">
+    <div class="target-card reveal"><span class="target-emoji">📱</span><h3>Micro-entrepreneures digitales</h3><p>Femmes qui vendent leurs produits via WhatsApp, Facebook ou TikTok et souhaitent mieux organiser leurs ventes.</p><span class="target-tag">🛍️ Commerce en ligne</span></div>
+    <div class="target-card reveal d1"><span class="target-emoji">🍯</span><h3>Femmes dans la transformation</h3><p>Entrepreneures dans l'agroalimentaire, la cosmétique artisanale ou l'artisanat qui veulent structurer leur activité.</p><span class="target-tag">🌿 Production & Artisanat</span></div>
+    <div class="target-card reveal d2"><span class="target-emoji">🎓</span><h3>Jeunes diplômées entrepreneures</h3><p>Femmes qui lancent des activités de services et ont besoin d'accompagnement pour structurer leur projet.</p><span class="target-tag">💼 Services</span></div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section id="impact">
+  <div class="section-center" style="position:relative;z-index:1;">
+    <div class="section-tag reveal">🎯 Impact attendu</div>
+    <h2 class="section-title reveal">Changer des vies à grande échelle</h2>
+    <p class="section-subtitle reveal">Grâce à l'IA, Dagan peut accompagner des milliers d'entrepreneures simultanément, là où le mentorat humain ne peut pas atteindre.</p>
+  </div>
+  <div class="impact-grid">
+    <div class="impact-card reveal"><span class="impact-num">💰</span><h3>Gestion financière améliorée</h3><p>Meilleure visibilité sur revenus, dépenses et bénéfices pour prendre de meilleures décisions.</p></div>
+    <div class="impact-card reveal d1"><span class="impact-num">🧠</span><h3>Charge mentale réduite</h3><p>Moins de stress administratif grâce à un assistant disponible 24h/24 pour répondre aux questions.</p></div>
+    <div class="impact-card reveal d2"><span class="impact-num">📋</span><h3>Formalisation encouragée</h3><p>Accompagnement progressif vers la structuration et la légalisation des entreprises informelles.</p></div>
+    <div class="impact-card reveal d3"><span class="impact-num">🌍</span><h3>Inclusion économique</h3><p>Renforcement de la participation des femmes dans l'économie formelle numérique africaine.</p></div>
+  </div>
+</section>
+
+<!-- MODELE ECO -->
+<section id="modele">
+  <div class="section-tag reveal">💼 Modèle économique</div>
+  <h2 class="section-title reveal">Un modèle B2B2C pour un impact durable</h2>
+  <p class="section-subtitle reveal" style="margin-bottom:0;">Les entrepreneures bénéficient de Dagan IA gratuitement ou à faible coût, soutenu par des partenaires institutionnels qui bénéficient d'entreprises mieux structurées.</p>
+  <div class="model-grid">
+    <div>
+      <div class="model-actor reveal"><div class="ma-icon ma-terra">🏦</div><div class="ma-info"><h4>Partenaires Institutionnels (B2B)</h4><p>Microfinances, ONG, banques et programmes publics financent la plateforme</p></div></div>
+      <div class="model-arrow"></div>
+      <div class="model-actor reveal d1"><div class="ma-icon ma-gold">👩‍💼</div><div class="ma-info"><h4>Dagan IA — La plateforme</h4><p>Collecte les données, génère les insights, accompagne les entreprises</p></div></div>
+      <div class="model-arrow"></div>
+      <div class="model-actor reveal d2"><div class="ma-icon ma-forest">🌸</div><div class="ma-info"><h4>Femmes Entrepreneures (C)</h4><p>Bénéficient d'un accompagnement gratuit ou à faible coût</p></div></div>
+    </div>
+    <div>
+      <h3 style="font-family:'Playfair Display',serif;font-size:22px;margin-bottom:20px;color:var(--text-dark);" class="reveal">Partenaires potentiels</h3>
+      <div class="partners-list">
+        <div class="partner-item reveal"><span class="pi2-icon">🏦</span><div><div class="pi2-name">Institutions de Microfinance</div><div class="pi2-desc">Soutiennent des entreprises plus structurées et solvables</div></div><span class="pi2-badge">Financeur</span></div>
+        <div class="partner-item reveal d1"><span class="pi2-icon">🏛️</span><div><div class="pi2-name">Banques</div><div class="pi2-desc">Accès au crédit facilité pour les utilisatrices actives</div></div><span class="pi2-badge">Partenaire</span></div>
+        <div class="partner-item reveal d2"><span class="pi2-icon">🌐</span><div><div class="pi2-name">ONG & Programmes d'aide</div><div class="pi2-desc">Financement de l'inclusion économique féminine</div></div><span class="pi2-badge">Sponsor</span></div>
+        <div class="partner-item reveal d3"><span class="pi2-icon">🏟️</span><div><div class="pi2-name">Programmes Publics</div><div class="pi2-desc">Alignés avec les objectifs nationaux d'entrepreneuriat</div></div><span class="pi2-badge">Institutionnel</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section id="demo">
+  <div class="section-center">
+    <div class="section-tag reveal">💬 Démonstration</div>
+    <h2 class="section-title reveal">Parlez avec Dagan IA</h2>
+    <p class="section-subtitle reveal">Essayez l'assistant conversationnel. Posez vos questions sur la gestion de votre activité.</p>
+  </div>
+  <div class="demo-container">
+    <div class="demo-window reveal">
+      <div class="demo-header">
+        <div class="demo-av">👩‍💼</div>
+        <div>
+          <div class="demo-name">Dagan IA — Grande Sœur Numérique</div>
+          <div class="demo-status"><span class="demo-sdot"></span> Disponible pour vous accompagner</div>
+        </div>
+      </div>
+      <div class="demo-messages" id="demoMessages">
+        <div class="d-ai-wrap">
+          <div class="d-av-sm">👩‍💼</div>
+          <div class="d-bbl-ai">Bonjour ! Je suis Dagan IA, votre grande sœur numérique. 🌟<br><br>Je suis là pour vous aider à gérer et développer votre activité entrepreneuriale. Posez-moi vos questions sur vos ventes, dépenses, finances, ou demandez-moi des conseils pratiques !</div>
+        </div>
+      </div>
+      <div class="demo-input-area">
+        <input type="text" class="demo-input" id="demoInput" placeholder="Posez votre question à Dagan IA..." onkeydown="if(event.key==='Enter')demoSend()">
+        <button class="demo-send" id="demoSendBtn" onclick="demoSend()">➤</button>
+      </div>
+    </div>
+    <div class="quick-btns">
+      <button class="quick-btn" onclick="demoQuick('Comment calculer mon bénéfice ?')">💰 Calculer mon bénéfice</button>
+      <button class="quick-btn" onclick="demoQuick('Comment vendre plus sur WhatsApp ?')">📱 Vendre sur WhatsApp</button>
+      <button class="quick-btn" onclick="demoQuick('Comment formaliser mon entreprise ?')">🏗️ Formaliser mon entreprise</button>
+      <button class="quick-btn" onclick="demoQuick('Qu\'est-ce que la trésorerie ?')">📚 C'est quoi la trésorerie ?</button>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div style="position:relative;z-index:1;">
+    <div class="section-tag">🚀 Rejoignez le projet</div>
+    <h2 class="section-title">Ensemble, donnons à chaque femme<br>une grande sœur numérique</h2>
+    <p class="section-subtitle">Que vous soyez entrepreneuse, partenaire institutionnel ou investisseur, rejoignez Dagan IA pour transformer l'entrepreneuriat féminin en Afrique.</p>
+    <a href="#demo" class="btn-white">👩‍💼 Essayer Dagan IA maintenant</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Dagan <span>IA</span></div>
+  <div class="footer-copy">© 2025 Dagan IA — Grande Sœur Numérique · Conçu pour l'Afrique de l'Ouest</div>
+  <div class="footer-links">
+    <a href="#accueil">Accueil</a>
+    <a href="#solution">Solution</a>
+    <a href="#impact">Impact</a>
+    <a href="#demo">Démo</a>
+  </div>
+</footer>
+
+<script>
+// Nav scroll
+window.addEventListener('scroll',()=>{ document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>20); });
+
+// Scroll reveal
+const obs = new IntersectionObserver(entries=>{ entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); }); },{ threshold:0.1 });
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// === DEMO CHAT ===
+const answers = {
+  benefice: `Excellente question ! 💰 Le **bénéfice** se calcule ainsi :\n\n📌 Bénéfice = Recettes totales − Dépenses totales\n\nPar exemple : si vous avez vendu pour 150 000 FCFA ce mois-ci et dépensé 90 000 FCFA (stock, transport, emballage), votre bénéfice est de **60 000 FCFA**.\n\n💡 Conseil : notez chaque vente et chaque dépense chaque jour. Je peux vous aider à faire ce suivi !`,
+  whatsapp: `Voici mes meilleurs conseils pour booster vos ventes sur WhatsApp 📱 :\n\n✅ **Publiez tous les jours** — même une simple photo de vos produits\n✅ **Statuts WhatsApp** — vus par tous vos contacts, idéal pour les promos\n✅ **Catalogue WhatsApp Business** — affichez vos produits professionnellement\n✅ **Témoignages clients** — partagez les avis positifs de vos clientes\n✅ **Groupes VIP** — créez un groupe pour vos meilleures clientes\n\n🌟 Postez le **vendredi soir** et le **samedi matin** — ce sont les meilleurs moments !`,
+  formaliser: `Super initiative ! Voici les étapes pour formaliser votre entreprise 🏗️ :\n\n**Étape 1 : Choisir votre statut**\n• Auto-entrepreneur : simple, rapide, idéal pour démarrer\n• SARL : pour une activité plus développée avec des associés\n\n**Étape 2 : L'immatriculation (RCCM)**\nRendez-vous au Registre du Commerce avec :\n• Pièce d'identité nationale\n• Justificatif de domicile\n• Capital de départ\n\n**Étape 3 : Compte bancaire professionnel**\nSéparez finances personnelles et professionnelles.\n\n🌸 La formalisation vous donne accès aux crédits et aux marchés publics !`,
+  tresorerie: `La trésorerie, c'est simplement **l'argent disponible à un moment donné** dans votre activité 💵\n\nImagez une bassine d'eau :\n🔵 L'eau qui entre = vos recettes (ventes)\n🔴 L'eau qui sort = vos dépenses (stock, loyer, transport)\n🟢 L'eau qui reste = votre trésorerie !\n\n📌 **Pourquoi c'est crucial ?**\nMême si votre activité est rentable, si vous n'avez plus d'argent disponible pour acheter du stock, vous êtes bloquée.\n\n💡 Gardez toujours une réserve de **2 à 3 semaines de dépenses** en trésorerie.`,
+  default: [
+    `Merci pour votre question ! 🌟 En tant que grande sœur numérique, je suis là pour vous aider à chaque étape.\n\nVotre question touche à un aspect important de votre activité. Mon conseil :\n\n✅ Analysez d'abord votre situation actuelle\n✅ Fixez-vous un objectif précis et mesurable\n✅ Commencez par une petite action concrète aujourd'hui\n\nPosez-moi des questions plus précises sur votre secteur (alimentaire, cosmétique, artisanat) pour des conseils personnalisés ! 💪`,
+    `Voilà une question importante ! Je comprends que ce point peut sembler complexe. 💡\n\nDagan IA est là pour simplifier toutes ces notions et vous accompagner pas à pas.\n\n🎯 Pour commencer : notez vos 3 principales sources de revenus et vos 3 principales dépenses. Vous aurez déjà une bien meilleure visibilité sur votre activité.\n\nQuel aspect de votre entreprise souhaitez-vous améliorer en priorité ? Je suis là pour vous ! 🌸`
+  ]
+};
+
+function getResp(msg) {
+  const m = msg.toLowerCase();
+  if (m.match(/bénéfice|profit|calculer|résultat/)) return answers.benefice;
+  if (m.match(/whatsapp|facebook|tiktok|vendre|réseau|social/)) return answers.whatsapp;
+  if (m.match(/formaliser|enregistrer|créer.*entreprise|statut|rccm/)) return answers.formaliser;
+  if (m.match(/trésorerie|liquidité|argent disponible/)) return answers.tresorerie;
+  return answers.default[Math.floor(Math.random()*answers.default.length)];
+}
+
+let demoTyping = false;
+
+function addMsg(text, isUser) {
+  const box = document.getElementById('demoMessages');
+  const d = document.createElement('div');
+  d.className = isUser ? 'd-user-wrap' : 'd-ai-wrap';
+  d.style.animation = 'slideIn 0.3s ease both';
+  const fmt = text.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>');
+  d.innerHTML = isUser
+    ? `<div class="d-bbl-user">${fmt}</div>`
+    : `<div class="d-av-sm">👩‍💼</div><div class="d-bbl-ai">${fmt}</div>`;
+  box.appendChild(d);
+  box.scrollTop = box.scrollHeight;
+}
+
+function showTyping() {
+  const box = document.getElementById('demoMessages');
+  const d = document.createElement('div');
+  d.id = 'dt'; d.className = 'typing-wrap';
+  d.innerHTML = `<div class="d-av-sm">👩‍💼</div><div class="typing-bbl"><div class="typing-dots"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div></div>`;
+  box.appendChild(d); box.scrollTop = box.scrollHeight;
+}
+
+function hideTyping() { const t=document.getElementById('dt'); if(t)t.remove(); }
+
+function demoSend() {
+  if (demoTyping) return;
+  const inp = document.getElementById('demoInput');
+  const msg = inp.value.trim();
+  if (!msg) return;
+  addMsg(msg, true);
+  inp.value = '';
+  demoTyping = true;
+  document.getElementById('demoSendBtn').disabled = true;
+  showTyping();
+  setTimeout(() => {
+    hideTyping();
+    addMsg(getResp(msg), false);
+    demoTyping = false;
+    document.getElementById('demoSendBtn').disabled = false;
+  }, 900 + Math.random()*700);
+}
+
+function demoQuick(txt) {
+  document.getElementById('demoInput').value = txt;
+  document.getElementById('demo').scrollIntoView({behavior:'smooth'});
+  setTimeout(demoSend, 300);
+}
+</script>
+</body>
+</html>
